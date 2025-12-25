@@ -1,0 +1,14 @@
+version: '3.12'
+
+services:
+  backend:
+    build: .
+    container_name: backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./core:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - SECRET_KEY=django-insecure-f95kg(4k7^&s0h!pmy&r_+h&k06@b$&t^&jjb3^+q4ju6a==oh
+      - DEBUG=True
