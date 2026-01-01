@@ -1,10 +1,13 @@
 from django.shortcuts import render
+from django.http import HttpResponse
 from django.views.generic import TemplateView
 from django.views.generic.base import RedirectView
 from django.views.generic import ListView, DetailView, FormView, CreateView, UpdateView, DeleteView
 from .models import Post
 from .forms import PostForm
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from rest_framework.decorators import api_view 
+from rest_framework.response import Response 
 # Create your views here.
 
 
@@ -39,9 +42,9 @@ class RedirectToMaktab(RedirectView):
     url = 'https://www.maktabkhooneh.com'
 
 
-class PostListView(PermissionRequiredMixin,LoginRequiredMixin,ListView):
-    permission_required = 'blog.view_post'
-    # queryset = Post.objects.all() 
+# class PostListView(PermissionRequiredMixin,LoginRequiredMixin,ListView):
+class PostListView(LoginRequiredMixin,PermissionRequiredMixin,ListView):
+     # queryset = Post.objects.all() 
     model = Post
     paginate_by = 2 
     context_object_name = 'posts'
@@ -52,7 +55,7 @@ class PostListView(PermissionRequiredMixin,LoginRequiredMixin,ListView):
     #     return posts
 
 
-class PostDetailView(LoginRequiredMixin,DetailView):
+class PostDetailView(LoginRequiredMixin,PermissionRequiredMixin,DetailView):
     # template_name = 'post-detail.html'
     model = Post
 
@@ -67,7 +70,7 @@ class PostDetailView(LoginRequiredMixin,DetailView):
 #         return super().form_valid(form)
 
 
-class PostCreateView(LoginRequiredMixin,CreateView):
+class PostCreateView(LoginRequiredMixin,PermissionRequiredMixin,CreateView):
     model = Post 
     # fields = ['author','title','content','status','category','published_date']
     form_class = PostForm
@@ -80,12 +83,17 @@ class PostCreateView(LoginRequiredMixin,CreateView):
 
 
 
-class PostEditView(LoginRequiredMixin,UpdateView):
+class PostEditView(LoginRequiredMixin,PermissionRequiredMixin,UpdateView):
     model = Post
     form_class = PostForm
     success_url = '/blog/post/'
 
 
-class PostDeleteView(LoginRequiredMixin,DeleteView):
+class PostDeleteView(LoginRequiredMixin,PermissionRequiredMixin,DeleteView):
     model = Post
     success_url = '/blog/post'
+
+
+@api_view() 
+def api_post_list_view(request):
+    return Response('ok')
