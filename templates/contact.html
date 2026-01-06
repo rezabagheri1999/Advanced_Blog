@@ -1,0 +1,14 @@
+<html lang='en'>
+<head>
+<title>index </title>
+</head>
+<body>
+
+<form method='post'>
+{% csrf_token %}
+    {{form.as_p}}
+    <input type='submit' value='send message '>
+</form>
+
+</body>
+</html>
