@@ -1,1 +1,1 @@
-this is test project on blog template for Advanced django
+this is test 
